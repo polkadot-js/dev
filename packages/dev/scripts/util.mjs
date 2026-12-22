@@ -138,8 +138,8 @@ export function engineVersionCmp (a, b) {
  */
 export function engineVersionSplit (ver) {
   const parts = (ver || '>=0')
-    .replace('v', '') // process.version returns v18.14.0
-    .replace('>=', '') // engines have >= prefix
+    .trim()
+    .replace(/^(?:>=|>|\^|~)?v?/, '') // strip process.version 'v' and common semver range prefixes
     .split('.')
     .map((e) => e.trim());
 
